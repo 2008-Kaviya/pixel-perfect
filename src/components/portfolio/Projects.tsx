@@ -2,7 +2,7 @@ import { CircuitBoard, Radar, Sprout } from "lucide-react";
 import { PROJECTS } from "@/lib/portfolio-data";
 import { SectionHeading } from "./SectionHeading";
 
-const ICONS = [CircuitBoard, Radar, Sprout];
+const ICONS = [CircuitBoard, Radar, Sprout] as const;
 
 export function Projects() {
   return (
@@ -14,7 +14,7 @@ export function Projects() {
 
         <div className="mt-14 grid gap-6 md:grid-cols-3">
           {PROJECTS.map((project, i) => {
-            const Icon = ICONS[i % ICONS.length];
+            const Icon = ICONS[i % ICONS.length]!;
             return (
               <article
                 key={project.title}
