@@ -21,7 +21,7 @@ export function Hero() {
       <div className="mx-auto grid max-w-6xl items-end gap-12 md:grid-cols-[1.1fr_0.9fr]">
         <div className="reveal">
           <p className="eyebrow">Hardware Prototyping · Embedded Systems</p>
-          <h1 className="mt-6 font-display text-[3.25rem] font-light leading-[0.95] tracking-tight sm:text-7xl md:text-[5.5rem]">
+          <h1 className="mt-6 font-display text-[2.45rem] font-light leading-[0.95] tracking-tight sm:text-7xl md:text-[5.5rem]">
             Kaviyadharshini
             <br />
             <span className="text-muted-foreground">R</span>
