@@ -7,7 +7,7 @@ export function Hero() {
 
   return (
     <section id="home" className="relative overflow-hidden px-6 pb-16 pt-32 sm:px-8 md:pt-44">
-      <span className="pointer-events-none absolute left-2 top-1/2 hidden -rotate-90 text-[0.6rem] uppercase tracking-[0.35em] text-muted-foreground lg:block">
+      <span className="pointer-events-none absolute left-3 top-1/2 hidden -rotate-90 text-[0.6rem] uppercase tracking-[0.35em] text-muted-foreground 2xl:block">
         ECE Student
       </span>
 
