@@ -1,17 +1,8 @@
-import { useEffect, useRef, useState } from "react";
-import { ArrowDown, ArrowUpRight, UserRound } from "lucide-react";
+import { ArrowDown, ArrowUpRight } from "lucide-react";
 import { WHATSAPP_URL } from "@/lib/portfolio-data";
+import profileImg from "@/assets/profile.jpg.asset.json";
 
 export function Hero() {
-  const [imgFailed, setImgFailed] = useState(false);
-  const imgRef = useRef<HTMLImageElement>(null);
-
-  // Catch a load failure that happened before hydration attached onError.
-  useEffect(() => {
-    const img = imgRef.current;
-    if (img && img.complete && img.naturalWidth === 0) setImgFailed(true);
-  }, []);
-
   return (
     <section id="home" className="relative overflow-hidden px-6 pb-16 pt-32 sm:px-8 md:pt-44">
       <span className="pointer-events-none absolute left-3 top-1/2 hidden -rotate-90 text-[0.6rem] uppercase tracking-[0.35em] text-muted-foreground 2xl:block">
@@ -61,20 +52,7 @@ export function Hero() {
 
         <div className="reveal">
           <div className="relative mx-auto aspect-[4/5] w-full max-w-sm overflow-hidden rounded-[2rem] border border-border/70 bg-surface shadow-soft">
-            {imgFailed ? (
-              <div className="flex h-full w-full flex-col items-center justify-center gap-3 text-muted-foreground">
-                <UserRound className="size-12" strokeWidth={1} />
-                <p className="text-[0.6rem] uppercase tracking-[0.25em]">Add public/profile.jpg</p>
-              </div>
-            ) : (
-              <img
-                ref={imgRef}
-                src="/profile.jpg"
-                alt="Kaviyadharshini R"
-                onError={() => setImgFailed(true)}
-                className="h-full w-full object-cover"
-              />
-            )}
+            <img src={profileImg.url} alt="Kaviyadharshini R" className="h-full w-full object-cover" />
           </div>
           <p className="mt-4 text-center text-[0.6rem] uppercase tracking-[0.25em] text-muted-foreground md:text-right">
             VCET, Madurai · 2026
