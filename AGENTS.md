@@ -8,3 +8,5 @@
 > Commits you push to the connected branch sync back to Lovable and show up in
 > the editor, so keep the branch in a working state.
 <!-- LOVABLE:END -->
+
+- Portfolio page sections live as components in `src/components/portfolio/` and render from `src/routes/index.tsx`; shared copy/links sit in `src/lib/portfolio-data.ts` so content edits stay in one place.
