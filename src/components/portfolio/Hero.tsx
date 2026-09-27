@@ -68,6 +68,7 @@ export function Hero() {
               </div>
             ) : (
               <img
+                ref={imgRef}
                 src="/profile.jpg"
                 alt="Kaviyadharshini R"
                 onError={() => setImgFailed(true)}
