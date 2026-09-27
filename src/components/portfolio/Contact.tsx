@@ -17,20 +17,20 @@ export function Contact() {
           Open to internships, hardware projects and collaboration on embedded systems work.
         </SectionHeading>
 
-        <div className="mt-14 grid gap-4 sm:grid-cols-2">
+        <div className="mt-14 grid min-w-0 grid-cols-1 gap-4 sm:grid-cols-2">
           {LINKS.map(({ icon: Icon, label, value, href, external }) => (
             <a
               key={label}
               href={href}
               {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-              className="reveal group flex items-center gap-5 rounded-3xl border border-border bg-card p-6 transition-all duration-400 hover:-translate-y-0.5 hover:shadow-soft"
+              className="reveal group flex min-w-0 items-center gap-4 rounded-3xl sm:gap-5 border border-border bg-card p-6 transition-all duration-400 hover:-translate-y-0.5 hover:shadow-soft"
             >
               <span className="inline-flex size-11 shrink-0 items-center justify-center rounded-full border border-border bg-background">
                 <Icon className="size-4" strokeWidth={1.5} />
               </span>
               <span className="min-w-0 flex-1">
                 <span className="block text-[0.6rem] uppercase tracking-[0.25em] text-muted-foreground">{label}</span>
-                <span className="mt-1 block truncate font-display text-lg font-light tracking-tight">{value}</span>
+                <span className="mt-1 block truncate font-display text-base sm:text-lg font-light tracking-tight">{value}</span>
               </span>
               <ArrowUpRight className="size-4 shrink-0 text-muted-foreground transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
             </a>
