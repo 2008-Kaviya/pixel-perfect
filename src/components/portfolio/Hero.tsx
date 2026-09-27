@@ -1,9 +1,16 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { ArrowDown, ArrowUpRight, UserRound } from "lucide-react";
 import { WHATSAPP_URL } from "@/lib/portfolio-data";
 
 export function Hero() {
   const [imgFailed, setImgFailed] = useState(false);
+  const imgRef = useRef<HTMLImageElement>(null);
+
+  // Catch a load failure that happened before hydration attached onError.
+  useEffect(() => {
+    const img = imgRef.current;
+    if (img && img.complete && img.naturalWidth === 0) setImgFailed(true);
+  }, []);
 
   return (
     <section id="home" className="relative overflow-hidden px-6 pb-16 pt-32 sm:px-8 md:pt-44">
