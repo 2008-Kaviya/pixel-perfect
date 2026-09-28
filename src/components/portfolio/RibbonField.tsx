@@ -99,7 +99,7 @@ export function RibbonField() {
     }
 
     let visible = true;
-    const io = new IntersectionObserver(([e]) => (visible = e.isIntersecting));
+    const io = new IntersectionObserver((entries) => (visible = entries[0]?.isIntersecting ?? true));
     io.observe(canvas);
 
     let raf = 0;
