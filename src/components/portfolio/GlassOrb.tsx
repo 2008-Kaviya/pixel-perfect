@@ -27,8 +27,8 @@ function Orb() {
     if (g) {
       g.position.x = x * 0.45;
       g.position.y = y * 0.3 + Math.sin(t * 0.8) * 0.08;
-      g.rotation.y = Math.sin(t * 0.2) * 0.3 + x * 0.55;
-      g.rotation.x = 0.35 - y * 0.45 + Math.sin(t * 0.5) * 0.05;
+      g.rotation.y = Math.sin(t * 0.2) * 0.3 + x * 0.35;
+      g.rotation.x = 0.3 - y * 0.3 + Math.sin(t * 0.5) * 0.05;
       g.rotation.z = -x * 0.15;
       const s = 1 + Math.sin(t * 1.1) * 0.012;
       g.scale.setScalar(s);
