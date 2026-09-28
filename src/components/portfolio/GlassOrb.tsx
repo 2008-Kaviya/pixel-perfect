@@ -1,6 +1,6 @@
 import { useEffect, useRef } from "react";
 import { Canvas, useFrame } from "@react-three/fiber";
-import { ContactShadows, Environment, Lightformer, MeshTransmissionMaterial } from "@react-three/drei";
+import { ContactShadows, Environment, Lightformer } from "@react-three/drei";
 import * as THREE from "three";
 
 // Shared normalized pointer (-1..1), updated from window events.
@@ -43,22 +43,17 @@ function Orb() {
       <group ref={group}>
         <mesh>
           <torusGeometry args={[0.95, 0.42, 64, 128]} />
-          <MeshTransmissionMaterial
-            samples={4}
-            resolution={256}
-            thickness={0.6}
-            roughness={0.12}
-            transmission={1}
-            ior={1.35}
-            chromaticAberration={0.03}
-            anisotropy={0.2}
-            distortion={0.15}
-            distortionScale={0.3}
-            temporalDistortion={0.05}
-            color="#f3ece1"
-            attenuationColor="#e6d9c6"
-            attenuationDistance={1.6}
-            backside
+          <meshPhysicalMaterial
+            color="#f1e9dc"
+            roughness={0.18}
+            metalness={0}
+            clearcoat={1}
+            clearcoatRoughness={0.08}
+            sheen={0.6}
+            sheenColor="#fff7ea"
+            transparent
+            opacity={0.82}
+            envMapIntensity={1.2}
           />
         </mesh>
         <mesh ref={inner}>
@@ -87,7 +82,7 @@ export default function GlassOrb() {
   }, []);
 
   return (
-    <Canvas dpr={[1, 1.5]} camera={{ position: [0, 0, 5], fov: 40 }} gl={{ alpha: true, antialias: true }}>
+    <Canvas style={{ width: "100%", height: "100%" }} dpr={[1, 1.5]} camera={{ position: [0, 0, 5], fov: 40 }} gl={{ alpha: true, antialias: true }}>
       <ambientLight intensity={0.6} />
       <directionalLight position={[3, 4, 5]} intensity={1.2} color="#fffaf0" />
       <Environment resolution={128}>
