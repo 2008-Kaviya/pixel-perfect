@@ -1,19 +1,18 @@
-import { lazy, Suspense } from "react";
-import { ClientOnly } from "@tanstack/react-router";
 import { ArrowDown, ArrowUpRight } from "lucide-react";
 import { WHATSAPP_URL } from "@/lib/portfolio-data";
+import { RibbonField } from "./RibbonField";
 import profileImg from "@/assets/profile.jpg.asset.json";
 
-const GlassOrb = lazy(() => import("./GlassOrb"));
 
 export function Hero() {
   return (
     <section id="home" className="relative overflow-hidden px-6 pb-16 pt-32 sm:px-8 md:pt-44">
+      <RibbonField />
       <span className="pointer-events-none absolute left-3 top-1/2 hidden -rotate-90 text-[0.6rem] uppercase tracking-[0.35em] text-muted-foreground 2xl:block">
         ECE Student
       </span>
 
-      <div className="mx-auto grid max-w-6xl items-end gap-12 md:grid-cols-[1.1fr_0.9fr]">
+      <div className="relative z-10 mx-auto grid max-w-6xl items-end gap-12 md:grid-cols-[1.1fr_0.9fr]">
         <div className="reveal">
           <p className="eyebrow">Hardware Prototyping · Embedded Systems</p>
           <h1 className="mt-6 font-display text-[2.45rem] font-light leading-[0.95] tracking-tight sm:text-7xl md:text-[5.5rem]">
@@ -58,17 +57,6 @@ export function Hero() {
           <div className="relative mx-auto w-full max-w-sm">
             <div className="relative aspect-[4/5] w-full overflow-hidden rounded-[2rem] border border-border/70 bg-surface shadow-soft">
               <img src={profileImg.url} alt="Kaviyadharshini R" className="h-full w-full object-cover" />
-            </div>
-            <div
-              aria-hidden
-              className="pointer-events-none absolute -left-10 -top-14 z-10 size-40 sm:-left-20 sm:-top-16 sm:size-52"
-            >
-              <div className="absolute inset-x-8 bottom-1 h-5 rounded-[50%] bg-foreground/15 blur-xl" />
-              <ClientOnly>
-                <Suspense fallback={null}>
-                  <GlassOrb />
-                </Suspense>
-              </ClientOnly>
             </div>
           </div>
           <p className="mt-4 text-center text-[0.6rem] uppercase tracking-[0.25em] text-muted-foreground md:text-right">
