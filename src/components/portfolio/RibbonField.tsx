@@ -1,40 +1,32 @@
 import { useEffect, useRef } from "react";
+import ribbonImg from "@/assets/ribbon.jpg";
 
 const VERT = `attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}`;
 
 const FRAG = `precision mediump float;
-uniform vec2 r;uniform float t;uniform vec2 m;uniform vec2 v;uniform float amt;
-float ribbon(vec2 p,float off,float w){
-  float c=0.52+off+0.16*sin(p.x*1.5+t*0.22+off*6.)+0.05*sin(p.x*3.4-t*0.31+off*9.);
-  float d=p.y-c;
-  return exp(-d*d/(w*w));
-}
+uniform vec2 r;uniform float t;uniform vec2 m;uniform vec2 v;uniform float amt;uniform sampler2D tex;uniform vec2 ts;
 void main(){
   vec2 uv=gl_FragCoord.xy/r;
   float asp=r.x/r.y;
-  vec2 p=vec2(uv.x*asp,uv.y);
-  vec2 mp=vec2(m.x*asp,m.y);
-  vec2 d=p-mp;
-  float infl=exp(-dot(d,d)*9.)*amt;
-  // localized flow: bend by pointer velocity and a soft swirl
-  p+=v*infl*0.9;
-  p+=vec2(-d.y,d.x)*infl*0.25;
-  p.y+=infl*0.04*sin(t*2.+d.x*12.);
-  float a=0.;vec3 col=vec3(0.);
-  for(int i=0;i<7;i++){
-    float fi=float(i);
-    float o=(fi-3.)*0.028;
-    float b=ribbon(p,o,0.05+0.012*fi);
-    float line=ribbon(p,o,0.0045)*0.55;
-    vec3 c=mix(vec3(0.94,0.90,0.83),vec3(0.80,0.71,0.56),fi/6.);
-    float w=b*0.07+line*0.22;
-    col+=c*w;a+=w;
-  }
-  a=clamp(a,0.,0.5);
-  vec3 outc=a>0.001?col/max(a,0.001)*1.0:vec3(0.);
-  float fade=smoothstep(0.,0.18,uv.y)*smoothstep(1.,0.8,uv.y);
-  a*=fade;
-  gl_FragColor=vec4(outc*a,a);
+  vec2 d=vec2((uv.x-m.x)*asp,uv.y-m.y);
+  float infl=exp(-dot(d,d)*10.)*amt;
+  vec2 p=uv;
+  // subtle idle flow
+  p.y+=0.006*sin(p.x*5.+t*0.6)+0.004*sin(p.x*11.-t*0.9);
+  p.x+=0.004*sin(p.y*7.+t*0.5);
+  // localized fabric distortion near cursor
+  p-=v*infl*0.12;
+  p+=normalize(d+1e-4)*infl*0.018*(0.6+0.4*sin(t*3.));
+  p+=vec2(-d.y,d.x)*infl*0.05;
+  // cover-fit texture, anchored right
+  float ta=ts.x/ts.y;vec2 q=p;
+  if(asp>ta){q.y=(p.y-0.5)*ta/asp+0.5;}else{q.x=(p.x-1.)*asp/ta+1.;}
+  vec3 c=texture2D(tex,vec2(q.x,1.-q.y)).rgb;
+  vec3 bg=vec3(0.955,0.945,0.93);
+  float a=clamp(length(bg-c)*5.,0.,1.);
+  a*=0.8*smoothstep(0.,0.12,uv.y);
+  vec3 col=a>0.001?(c-bg*(1.-a))/a:c;
+  gl_FragColor=vec4(clamp(col,0.,1.)*a,a);
 }`;
 
 export function RibbonField() {
@@ -68,6 +60,21 @@ export function RibbonField() {
     const uV = gl.getUniformLocation(prog, "v");
     const uA = gl.getUniformLocation(prog, "amt");
 
+    const uTs = gl.getUniformLocation(prog, "ts");
+    const texture = gl.createTexture();
+    let ready = false;
+    const img = new Image();
+    img.onload = () => {
+      gl.bindTexture(gl.TEXTURE_2D, texture);
+      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, img);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+      gl.uniform2f(uTs, img.width, img.height);
+      ready = true;
+    };
+    img.src = ribbonImg;
     const fine = window.matchMedia("(pointer: fine)").matches;
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const isTablet = window.innerWidth < 1024;
@@ -109,7 +116,7 @@ export function RibbonField() {
       raf = requestAnimationFrame(frame);
       const dt = Math.min((now - last) / 1000, 0.05);
       last = now;
-      if (!visible) return;
+      if (!visible || !ready) return;
       const k = 1 - Math.exp(-14 * dt);
       const nx = cur.x + (target.x - cur.x) * k;
       const ny = cur.y + (target.y - cur.y) * k;
