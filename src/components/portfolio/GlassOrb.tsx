@@ -1,6 +1,6 @@
 import { useEffect, useRef } from "react";
 import { Canvas, useFrame } from "@react-three/fiber";
-import { ContactShadows, Environment, Lightformer } from "@react-three/drei";
+import { Environment, Lightformer } from "@react-three/drei";
 import * as THREE from "three";
 
 // Shared normalized pointer (-1..1), updated from window events.
@@ -27,7 +27,7 @@ function Orb() {
     if (g) {
       g.position.x = x * 0.45;
       g.position.y = y * 0.3 + Math.sin(t * 0.8) * 0.08;
-      g.rotation.y = t * 0.15 + x * 0.6;
+      g.rotation.y = Math.sin(t * 0.2) * 0.3 + x * 0.55;
       g.rotation.x = 0.35 - y * 0.45 + Math.sin(t * 0.5) * 0.05;
       g.rotation.z = -x * 0.15;
       const s = 1 + Math.sin(t * 1.1) * 0.012;
@@ -61,7 +61,6 @@ function Orb() {
           <meshStandardMaterial color="#d9cdbb" roughness={0.35} metalness={0.15} />
         </mesh>
       </group>
-      <ContactShadows position={[0, -1.55, 0]} opacity={0.28} scale={5} blur={2.8} far={3} color="#6b5d4a" />
     </>
   );
 }

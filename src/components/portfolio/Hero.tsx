@@ -63,6 +63,7 @@ export function Hero() {
               aria-hidden
               className="pointer-events-none absolute -left-10 -top-14 z-10 size-40 sm:-left-20 sm:-top-16 sm:size-52"
             >
+              <div className="absolute inset-x-8 bottom-1 h-5 rounded-[50%] bg-foreground/15 blur-xl" />
               <ClientOnly>
                 <Suspense fallback={null}>
                   <GlassOrb />
