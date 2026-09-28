@@ -1,6 +1,10 @@
+import { lazy, Suspense } from "react";
+import { ClientOnly } from "@tanstack/react-router";
 import { ArrowDown, ArrowUpRight } from "lucide-react";
 import { WHATSAPP_URL } from "@/lib/portfolio-data";
 import profileImg from "@/assets/profile.jpg.asset.json";
+
+const GlassOrb = lazy(() => import("./GlassOrb"));
 
 export function Hero() {
   return (
@@ -51,8 +55,20 @@ export function Hero() {
         </div>
 
         <div className="reveal">
-          <div className="relative mx-auto aspect-[4/5] w-full max-w-sm overflow-hidden rounded-[2rem] border border-border/70 bg-surface shadow-soft">
-            <img src={profileImg.url} alt="Kaviyadharshini R" className="h-full w-full object-cover" />
+          <div className="relative mx-auto w-full max-w-sm">
+            <div className="relative aspect-[4/5] w-full overflow-hidden rounded-[2rem] border border-border/70 bg-surface shadow-soft">
+              <img src={profileImg.url} alt="Kaviyadharshini R" className="h-full w-full object-cover" />
+            </div>
+            <div
+              aria-hidden
+              className="pointer-events-none absolute -left-10 -top-14 z-10 size-40 sm:-left-20 sm:-top-16 sm:size-52"
+            >
+              <ClientOnly>
+                <Suspense fallback={null}>
+                  <GlassOrb />
+                </Suspense>
+              </ClientOnly>
+            </div>
           </div>
           <p className="mt-4 text-center text-[0.6rem] uppercase tracking-[0.25em] text-muted-foreground md:text-right">
             VCET, Madurai · 2026
