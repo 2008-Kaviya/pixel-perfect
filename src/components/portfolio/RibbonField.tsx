@@ -24,7 +24,7 @@ void main(){
   vec3 c=texture2D(tex,vec2(q.x,1.-q.y)).rgb;
   vec3 bg=vec3(0.955,0.945,0.93);
   float a=clamp(length(bg-c)*5.,0.,1.);
-  a*=0.8*smoothstep(0.,0.12,uv.y);
+  a*=mix(0.3,0.7,smoothstep(0.15,0.6,uv.x))*smoothstep(0.,0.15,uv.y);
   vec3 col=a>0.001?(c-bg*(1.-a))/a:c;
   gl_FragColor=vec4(clamp(col,0.,1.)*a,a);
 }`;
